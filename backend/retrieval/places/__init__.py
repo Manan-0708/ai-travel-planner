@@ -1,0 +1,1 @@
+"""Places retrieval module."""

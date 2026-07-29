@@ -1,0 +1,53 @@
+=== TRIP DETAILS ===
+Starting city: {{ starting_city_tagged }}
+Destination: {{ destination_tagged }}
+Number of days: {{ num_days }}
+Travel style: {{ travel_style }}
+Budget tier: {{ budget_tier }}
+Dietary preference: {{ dietary_preference }}
+Hotel preference: {{ hotel_preference }}
+Preferred transport: {{ preferred_transport }}
+
+=== WEATHER FORECAST ===
+{% for day in weather.daily_forecasts -%}
+{{ day.forecast_date }}: {{ day.min_temp_c }}-{{ day.max_temp_c }}°C, {{ day.condition }}, rain probability {{ day.precipitation_probability_pct }}%
+{% endfor %}
+Rain risk during trip: {{ weather.is_rain_risk }}
+{% if not weather.is_forecast_reliable %}
+NOTE: This trip is far enough in the future that the weather forecast
+above is a LOW-CONFIDENCE placeholder, not a reliable prediction. State
+this clearly in "best_time_to_visit" or the weather-related notes rather
+than presenting the numbers above with false confidence.
+{% endif %}
+
+=== BUDGET (already computed -- do not recalculate, only narrate) ===
+Transport: ₹{{ budget.transport_cost }}
+Accommodation: ₹{{ budget.accommodation_cost }}
+Food: ₹{{ budget.food_cost }}
+Activities: ₹{{ budget.activities_cost }}
+Contingency buffer: ₹{{ budget.contingency_buffer }}
+Total estimated cost: ₹{{ budget.total_cost }}
+User's stated budget: ₹{{ budget.user_budget }}
+Over budget: {{ budget.is_over_budget }}
+
+=== DAY-BY-DAY REAL DATA ===
+{% for day in days %}
+Day {{ day.day_number }}:
+  Points of interest, IN RECOMMENDED VISITING ORDER based on real geographic
+  proximity (use ONLY these, do not invent others, and prefer this order
+  when assigning morning/afternoon/evening slots):
+  {% for poi in day.points_of_interest -%}
+    - {{ poi.name }} [{{ poi.category.value }}] (rating {{ poi.rating }}, {{ poi.user_rating_count }} reviews)
+  {% endfor %}
+  Restaurants (use ONLY these, do not invent others):
+  {% for restaurant in day.restaurants -%}
+    - {{ restaurant.name }} (rating {{ restaurant.rating }}, price level {{ restaurant.price_level | friendly_price }})
+  {% endfor %}
+{% endfor %}
+
+=== HIDDEN GEMS (use ONLY these, do not invent others) ===
+{% for gem in hidden_gems -%}
+- {{ gem.name }} (rating {{ gem.rating }}, only {{ gem.user_rating_count }} reviews -- less crowded than typical attractions)
+{% endfor %}
+
+Generate the itinerary now, following the JSON structure and rules given in your instructions.
