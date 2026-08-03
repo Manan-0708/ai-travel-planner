@@ -1,0 +1,20 @@
+# Render Blueprint — defines how to build and run this service.
+# Secrets (sync: false) are NOT stored here — you set their real values
+# manually in Render's dashboard after the service is created, exactly
+# like every other secret in this project (.env is never committed).
+
+services:
+  - type: web
+    name: ai-travel-planner-backend
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn backend.api.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /health
+    envVars:
+      - key: GOOGLE_PLACES_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: BACKEND_API_KEY
+        sync: false
