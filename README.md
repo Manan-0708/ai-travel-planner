@@ -1,5 +1,8 @@
 # WanderAI — AI Travel Planner
 
+🚀 **Live Web App:** [https://wander-ai-india.lovable.app/](https://wander-ai-india.lovable.app/)  
+🔌 **Backend API & Docs:** [https://ai-travel-planner-backend-w103.onrender.com/docs](https://ai-travel-planner-backend-w103.onrender.com/docs)
+
 An AI-powered itinerary generator for trips within India. Given a starting
 city, destination, trip length, budget, and preferences, WanderAI produces
 a day-by-day itinerary grounded in real weather, places, and restaurant
