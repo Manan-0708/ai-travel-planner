@@ -117,8 +117,19 @@ Expected: `96 passed`.
 
 ## Project Status
 
-Backend and AI pipeline are complete and verified end-to-end against
-live external APIs. A frontend and public deployment are in progress.
+Fully complete and live end-to-end.
+
+- Backend: 12-stage AI itinerary-generation pipeline, 96 automated
+  tests passing, deployed on Render.
+- Frontend: React app built with Lovable, connected to the live
+  backend via a shared API key.
+- Live demo: https://wander-ai-india.lovable.app/
+- Backend API: https://ai-travel-planner-backend-w103.onrender.com
+  (see /docs for interactive API documentation)
+
+Note: the backend runs on Render's free tier, so the first request
+after a period of inactivity may take 30-60 seconds while the service
+wakes up.
 
 ## License
 
