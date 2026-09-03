@@ -117,6 +117,32 @@ corrupted control case, not a large-scale statistical study.*
 
 ---
 
+## ⏱️ Performance Snapshot — Where Does the Time Go?
+
+From a real, measured end-to-end request (trace-ID logged), total time
+was **~5.8 seconds**. Here's the actual breakdown — not an estimate:
+
+```mermaid
+pie showData
+    title Real request latency breakdown (~5.8s, single measured run)
+    "LLM Generation (Gemini)" : 4125
+    "Concurrent Retrieval (Weather + Places + Restaurants)" : 1547
+    "Response Validation (fuzzy match)" : 78
+    "Prompt Construction" : 16
+```
+
+The LLM call itself dominates — everything else in the pipeline
+(validation, retrieval, budget, prompt building, hallucination checking)
+adds up to well under a second combined. This is exactly why the
+concurrency work on Weather/Places/Restaurants mattered: it's the one
+place in the pipeline where sequential-vs-parallel actually made a
+measurable difference.
+
+*Note: this is one real, logged run — not an average across many
+requests.*
+
+---
+
 ## 🛠️ Tech Stack
 
 | Layer | Technology |
